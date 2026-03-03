@@ -5,40 +5,33 @@ namespace First
 {
     public static class Logic
     {
-        public static bool IsThreeDigitNumber(int number)
-        {
-            return number > 99 && number < 1000;
-        }
 
         public static int FindMaxDigit(int number)
         {
-            int a = number / 100;
-            number %= 100;
-            int b = number / 10;
-            number %= 10;
-            int c = number;
-            int max;
+                int a = number / 100;
+                number %= 100;
+                int b = number / 10;
+                number %= 10;
+                int c = number;
+                int max;
 
-            if (a >= b && a >= c)
-            {
-                max = a;
-            }
-            else if (b >= a && b >= c)
-            {
-                max = b;
-            }
-            else
-            {
-                max = c;
-            }
+                if (a >= b && a >= c)
+                {
+                    max = a;
+                }
+                else if (b >= a && b >= c)
+                {
+                    max = b;
+                }
+                else
+                {
+                    max = c;
+                }
 
-            return max;
+                return max;
+
         }
-
-        public static void Result(int max)
-        {
-            Console.WriteLine($"Максимальное число: {max}");
-        }
+        
     }
 
     public class Program
@@ -49,10 +42,10 @@ namespace First
 
             int c = Convert.ToInt32(Console.ReadLine());
 
-            if (Logic.IsThreeDigitNumber(c))
+            if (c > 99 && c < 1000)
             {
                 int maxDigit = Logic.FindMaxDigit(c);
-                Logic.Result(maxDigit);
+                Console.WriteLine($"Максимальное число: {maxDigit}");
             }
             else
             {
